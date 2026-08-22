@@ -1,0 +1,62 @@
+﻿@using Core.Concretes.DTOs
+@model RegisterStoreDto
+@{
+    ViewData["Title"] = "Mağaza Kayıt Formu";
+}
+<div class="row">
+    <div class="col-md-4 mx-auto">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5>Mağaza Kayıt Formu</h5>
+                <hr />
+                <form asp-action="RegisterStore" asp-controller="Account" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="StoreName" class="form-control" />
+                        <label asp-for="StoreName"></label>
+                        <span asp-validation-for="StoreName" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="TaxOffice" class="form-control" />
+                        <label asp-for="TaxOffice"></label>
+                        <span asp-validation-for="TaxOffice" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="TaxNumber" class="form-control" />
+                        <label asp-for="TaxNumber"></label>
+                        <span asp-validation-for="TaxNumber" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="ContactPhone" class="form-control" />
+                        <label asp-for="ContactPhone"></label>
+                        <span asp-validation-for="ContactPhone" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="ContactEmail" class="form-control" />
+                        <label asp-for="ContactEmail"></label>
+                        <span asp-validation-for="ContactEmail" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="Email" class="form-control" />
+                        <label asp-for="Email"></label>
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="Password" class="form-control" />
+                        <label asp-for="Password"></label>
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+                    <div class="form-floating mb-3">
+                        <input asp-for="ConfirmPassword" class="form-control" />
+                        <label asp-for="ConfirmPassword"></label>
+                        <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <button type="submit" class="btn btn-primary">Kayıt Ol</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

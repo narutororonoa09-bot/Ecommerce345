@@ -1,0 +1,101 @@
+﻿@model IEnumerable<Core.Concretes.Entities.Order>
+
+@{
+    ViewData["Title"] = "Admin - Gelen Siparişler";
+}
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📦 Admin Paneli - Gelen Siparişler</h2>
+        <a asp-controller="AdminProduct" asp-action="Index" class="btn btn-outline-secondary">⚙️ Ürün Yönetimine Dön</a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mb-4" role="alert">
+            ✅ @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Sipariş No</th>
+                                <th>Müşteri & İletişim</th>
+                                <th>Teslimat Adresi</th>
+                                <th>Ürünler</th>
+                                <th>Tutar</th>
+                                <th>Durum</th>
+                                <th class="text-center">Durum Değiştir</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var order in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <strong class="text-primary">#SP-@order.Id</strong><br />
+                                        <small class="text-muted">@order.OrderDate.ToString("dd.MM.yyyy HH:mm")</small>
+                                    </td>
+                                    <td>
+                                        <div class="fw-bold">@order.FullName</div>
+                                        <small class="text-muted">📞 @order.PhoneNumber</small>
+                                    </td>
+                                    <td style="max-width: 200px;">
+                                        <small><strong>@order.City</strong> - @order.Address</small>
+                                    </td>
+                                    <td>
+                                        @foreach (var item in order.OrderItems)
+                                        {
+                                            <div class="small d-flex align-items-center gap-1 mb-1">
+                                                <span class="badge bg-secondary">@item.Quantity x</span>
+                                                <span class="text-truncate" style="max-width: 150px;">@item.ProductName</span>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td class="fw-bold text-success fs-6">
+                                        @order.TotalAmount.ToString("C2")
+                                    </td>
+                                    <td>
+                                        <span class="badge @(order.OrderStatus == "Teslim Edildi" ? "bg-success" : order.OrderStatus == "İptal Edildi" ? "bg-danger" : order.OrderStatus == "Kargoda" ? "bg-info text-dark" : "bg-warning text-dark") p-2">
+                                            @order.OrderStatus
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <!-- DURUM GÜNCELLEME BUTONLARI -->
+                                        <form asp-action="UpdateStatus" method="post" class="d-inline-block">
+                                            <input type="hidden" name="orderId" value="@order.Id" />
+                                            <div class="btn-group btn-group-sm" role="group">
+                                                <button type="submit" name="status" value="Kargoda" class="btn btn-outline-primary" title="Kargoya Ver">
+                                                    🚚 Kargola
+                                                </button>
+                                                <button type="submit" name="status" value="Teslim Edildi" class="btn btn-outline-success" title="Teslim Edildi İşaretle">
+                                                    ✅ Teslim Et
+                                                </button>
+                                                <button type="submit" name="status" value="İptal Edildi" class="btn btn-outline-danger" title="Siparişi İptal Et">
+                                                    ❌ İptal
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5 text-muted">
+                    <h5>Henüz gelen bir sipariş bulunmamaktadır.</h5>
+                </div>
+            }
+        </div>
+    </div>
+</div>

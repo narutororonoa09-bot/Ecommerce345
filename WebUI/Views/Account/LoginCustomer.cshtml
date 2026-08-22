@@ -1,0 +1,45 @@
+﻿@model WebUI.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Müşteri Girişi";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0 fw-bold">🛒 Müşteri Girişi</h4>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="LoginCustomer" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="UsernameOrEmail" class="form-label fw-bold"></label>
+                            <input asp-for="UsernameOrEmail" class="form-control" placeholder="Kullanıcı adınız veya e-postanız" />
+                            <span asp-validation-for="UsernameOrEmail" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-bold"></label>
+                            <input asp-for="Password" class="form-control" placeholder="••••••••" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input asp-for="RememberMe" class="form-check-input" />
+                            <label asp-for="RememberMe" class="form-check-label"></label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-lg mt-3">Müşteri Girişi Yap</button>
+                    </form>
+                </div>
+                <div class="card-footer text-center py-3 bg-light">
+                    <span>Hesabınız yok mu? </span>
+                    <a asp-controller="Account" asp-action="RegisterCustomer" class="text-decoration-none fw-bold">Hemen Müşteri Kaydı Oluşturun</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

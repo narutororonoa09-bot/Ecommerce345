@@ -1,0 +1,130 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - VIP Mağaza345</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WebUI.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <!-- RENKLİ LUXURY NAVBAR -->
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3">
+            <div class="container">
+                <!-- VIP Logo / Altın Sarısı -->
+                <a class="navbar-brand fs-3 navbar-brand-custom" asp-controller="Home" asp-action="Index">
+                    💎 <span style="color: var(--gold-accent);">Mağaza</span><span style="color: var(--pink-accent);">345</span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="navbar-collapse collapse d-lg-inline-flex justify-content-between">
+                    <!-- Sol Taraf Linkler -->
+                    <ul class="navbar-nav flex-grow-1 ms-3">
+                        <li class="nav-item">
+                            <a class="nav-link text-white fw-bold me-3" asp-controller="Home" asp-action="Index">🏠 Ana Sayfa</a>
+                        </li>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link fw-bold px-3 rounded-pill badge-gold" asp-controller="AdminProduct" asp-action="Index">
+                                    ⚙️ Admin Paneli
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- Sağ Taraf Linkler -->
+                    <ul class="navbar-nav align-items-center gap-2">
+                        <!-- Favorilerim (Pembe Buton) -->
+                        <li class="nav-item">
+                            <a class="btn btn-pink btn-sm rounded-pill px-3 d-flex align-items-center gap-1" asp-controller="Wishlist" asp-action="Index">
+                                ❤️ <span>Favorilerim</span>
+                            </a>
+                        </li>
+
+                        <!-- Sepetim (Zümrüt Yeşili Buton) -->
+                        <li class="nav-item">
+                            <a class="btn btn-primary btn-sm rounded-pill px-3 d-flex align-items-center gap-1" asp-controller="Cart" asp-action="Index">
+                                🛒 <span>Sepetim</span>
+                            </a>
+                        </li>
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <!-- Giriş Yapmış Kullanıcı Menüsü -->
+                            <li class="nav-item dropdown ms-2">
+                                <a class="nav-link dropdown-toggle fw-bold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" style="color: var(--gold-accent);">
+                                    👤 @User.Identity.Name @(User.IsInRole("Admin") ? "(Satıcı)" : "")
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-3 mt-2" aria-labelledby="userDropdown">
+                                    <li>
+                                        <a class="dropdown-item fw-bold py-2" asp-controller="Account" asp-action="Profile">
+                                            👤 Profilim & Siparişlerim
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item text-danger py-2 fw-bold" asp-controller="Account" asp-action="Logout">
+                                            🚪 Çıkış Yap
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <!-- GİRİŞ YAP & KAYIT OL -->
+                            <li class="nav-item dropdown ms-2">
+                                <a class="btn btn-outline-light btn-sm rounded-pill dropdown-toggle fw-bold" href="#" id="loginDropdown" data-bs-toggle="dropdown">
+                                    🔑 Giriş Yap
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3" aria-labelledby="loginDropdown">
+                                    <li><a class="dropdown-item py-2 fw-bold" asp-controller="Account" asp-action="LoginCustomer">🛒 Müşteri Girişi</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item py-2 text-danger fw-bold" asp-controller="Account" asp-action="LoginSeller">🏢 Satıcı / Admin Girişi</a></li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="btn btn-warning btn-sm rounded-pill dropdown-toggle fw-bold" href="#" id="registerDropdown" data-bs-toggle="dropdown">
+                                    📝 Kayıt Ol
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3" aria-labelledby="registerDropdown">
+                                    <li><a class="dropdown-item py-2 fw-bold" asp-controller="Account" asp-action="RegisterCustomer">👤 Müşteri Kaydı</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item py-2 text-primary fw-bold" asp-controller="Account" asp-action="RegisterSeller">🏪 Satıcı / Mağaza Kaydı</a></li>
+                                </ul>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container my-4">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <!-- RENKLİ FOOTER -->
+    <footer class="footer-custom py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 fw-bold" style="color: var(--gold-accent);">✨ Mağaza345 - VIP Teknoloji & Alışveriş Deneyimi ✨</p>
+            <small>&copy; 2026 Tüm Hakları Saklıdır. | Zümrüt, Altın & Pembe Özel Tasarım</small>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

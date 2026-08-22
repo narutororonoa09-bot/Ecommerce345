@@ -1,0 +1,67 @@
+﻿@model WebUI.Models.Cart
+
+@{
+    ViewData["Title"] = "Sepetim";
+}
+
+<div class="container my-5">
+    <h2>🛒 Alışveriş Sepetim</h2>
+    <hr />
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="alert alert-warning text-center">
+            <h4>Sepetiniz şu anda boş!</h4>
+            <p>Alışverişe devam etmek için ana sayfaya dönebilirsiniz.</p>
+            <a href="/" class="btn btn-primary mt-2">Alışverişe Başla</a>
+        </div>
+    }
+    else
+    {
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Görsel</th>
+                    <th>Ürün Adı</th>
+                    <th>Fiyat</th>
+                    <th>Adet</th>
+                    <th>Toplam</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td style="width: 80px;">
+                            <img src="@item.ImageUrl" class="img-fluid rounded" alt="@item.ProductName" />
+                        </td>
+                        <td>@item.ProductName</td>
+                        <td>@item.Price.ToString("C2")</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Total.ToString("C2")</td>
+                        <td>
+                            <a asp-controller="Cart" asp-action="RemoveFromCart" asp-route-id="@item.ProductId" class="btn btn-danger btn-sm">
+                                🗑️ Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="text-end fw-bold">Genel Toplam:</td>
+                    <td colspan="2" class="fw-bold text-success fs-5">@Model.ComputeTotalValue().ToString("C2")</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a asp-controller="Cart" asp-action="Clear" class="btn btn-outline-secondary">Sepeti Temizle</a>
+            <div>
+                <a href="/" class="btn btn-outline-primary me-2">Alışverişe Devam Et</a>
+                <a asp-controller="Checkout" asp-action="Index" class="btn btn-success fs-5">Siparişi Tamamla ➔</a>
+            </div>
+        </div>
+    }
+</div>

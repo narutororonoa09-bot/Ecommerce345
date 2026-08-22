@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Core.Concretes.Entities.Product>
+
+@{
+    ViewData["Title"] = "Favorilerim";
+}
+
+<div class="container my-5">
+    <h2 class="fw-bold mb-4">❤️ Favorilerim (@Model.Count() Ürün)</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var product in Model)
+            {
+                var mainImage = product.Images?.FirstOrDefault()?.ImageUrl ?? "https://via.placeholder.com/300x200?text=Urun+Resmi";
+
+                <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+                    <div class="card h-100 shadow-sm border-0 position-relative">
+
+                        <!-- FAVORİDEN ÇIKAR BUTONU -->
+                        <a asp-controller="Wishlist" asp-action="Toggle" asp-route-id="@product.Id" class="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 shadow-sm text-danger" title="Favorilerden Çıkar">
+                            ✖
+                        </a>
+
+                        <a asp-controller="Product" asp-action="Details" asp-route-id="@product.Id" class="text-center pt-3">
+                            <img src="@mainImage" class="card-img-top p-2 rounded" style="height: 180px; object-fit: contain;" />
+                        </a>
+
+                        <div class="card-body d-flex flex-column">
+                            <h6 class="card-title text-truncate fw-bold mb-2">@product.Name</h6>
+                            <div class="mt-auto pt-2 border-top">
+                                <span class="fs-5 fw-bold text-success d-block mb-2">@product.Price.ToString("C2")</span>
+                                <div class="d-grid gap-1">
+                                    <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@product.Id" class="btn btn-primary btn-sm fw-bold">
+                                        🛒 Sepete Ekle
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-5 alert alert-light border rounded-4">
+            <span class="display-1 text-muted">❤️</span>
+            <h4 class="mt-3">Favori listeniz henüz boş!</h4>
+            <p class="text-muted">Beğendiğiniz ürünleri kalbe basarak listenize ekleyebilirsiniz.</p>
+            <a href="/" class="btn btn-primary btn-lg mt-2">🛍️ Ürünleri Keşfet</a>
+        </div>
+    }
+</div>

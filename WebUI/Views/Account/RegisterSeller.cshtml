@@ -1,0 +1,86 @@
+﻿@model WebUI.Models.RegisterSellerViewModel
+
+@{
+    ViewData["Title"] = "Satıcı / Mağaza Kaydı";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0 rounded-3">
+                <div class="card-header bg-dark text-white text-center py-3">
+                    <h4 class="mb-0 fw-bold">🏬 Satıcı / Mağaza Başvuru Formu</h4>
+                    <p class="small text-muted mb-0">Ürünlerinizi satmaya başlamak için mağaza ve vergi bilgilerinizi giriniz.</p>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="RegisterSeller" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+
+                        <!-- 1. Bölüm: Kullanıcı Hesap Bilgileri -->
+                        <h5 class="text-danger fw-bold mb-3 border-bottom pb-2">👤 Yetkili Giriş Bilgileri</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="UserName" class="form-label fw-bold"></label>
+                                <input asp-for="UserName" class="form-control" placeholder="Örn: magaza_yetkili" />
+                                <span asp-validation-for="UserName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Email" class="form-label fw-bold"></label>
+                                <input asp-for="Email" class="form-control" placeholder="magaza@email.com" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Password" class="form-label fw-bold"></label>
+                                <input asp-for="Password" class="form-control" placeholder="••••••••" />
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ConfirmPassword" class="form-label fw-bold"></label>
+                                <input asp-for="ConfirmPassword" class="form-control" placeholder="••••••••" />
+                                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <!-- 2. Bölüm: Mağaza ve Kurumsal Bilgiler -->
+                        <h5 class="text-danger fw-bold my-3 border-bottom pb-2">🏢 Mağaza & Kurumsal Bilgiler</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="StoreName" class="form-label fw-bold"></label>
+                                <input asp-for="StoreName" class="form-control" placeholder="Örn: Teknolojik Mağazam Ltd." />
+                                <span asp-validation-for="StoreName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PhoneNumber" class="form-label fw-bold"></label>
+                                <input asp-for="PhoneNumber" class="form-control" placeholder="05XX XXX XX XX" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TaxNumber" class="form-label fw-bold"></label>
+                                <input asp-for="TaxNumber" class="form-control" placeholder="10 haneli vergi no veya T.C." />
+                                <span asp-validation-for="TaxNumber" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TaxOffice" class="form-label fw-bold"></label>
+                                <input asp-for="TaxOffice" class="form-control" placeholder="Örn: Kadıköy V.D." />
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="StoreAddress" class="form-label fw-bold"></label>
+                            <textarea asp-for="StoreAddress" class="form-control" rows="2" placeholder="Fatura ve mağaza adresi..."></textarea>
+                            <span asp-validation-for="StoreAddress" class="text-danger small"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger w-100 btn-lg">🚀 Mağazayı Aç ve Kaydol</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

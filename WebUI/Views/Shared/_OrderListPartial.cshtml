@@ -1,0 +1,54 @@
+﻿@model List<Core.Concretes.Entities.Order>
+
+@if (Model != null && Model.Any())
+{
+    @foreach (var order in Model)
+    {
+        <div class="card mb-3 border shadow-sm">
+            <div class="card-header bg-light d-flex justify-content-between align-items-center py-3">
+                <div>
+                    <strong>Sipariş No: #SP-@order.Id</strong>
+                    <span class="text-muted ms-3">@order.OrderDate.ToString("dd MMMM yyyy HH:mm")</span>
+                </div>
+                <div>
+                    <span class="badge @(order.OrderStatus == "Teslim Edildi" ? "bg-success" : order.OrderStatus == "İptal Edildi" ? "bg-danger" : "bg-warning text-dark") fs-6">
+                        @order.OrderStatus
+                    </span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        @foreach (var item in order.OrderItems)
+                        {
+                            <div class="d-flex align-items-center gap-3 mb-2">
+                                <img src="@item.ImageUrl" class="rounded" style="width: 50px; height: 50px; object-fit: cover;" />
+                                <div>
+                                    <h6 class="mb-0 fw-bold">@item.ProductName</h6>
+                                    <small class="text-muted">@item.Quantity Adet x @item.Price.ToString("C2")</small>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div class="col-md-4 text-end border-start">
+                        <p class="mb-1 text-muted">Toplam Tutar</p>
+                        <h4 class="fw-bold text-success mb-3">@order.TotalAmount.ToString("C2")</h4>
+
+                        @if (order.OrderStatus == "Hazırlanıyor")
+                        {
+                            <form asp-controller="Account" asp-action="CancelOrder" asp-route-id="@order.Id" method="post" onsubmit="return confirm('Bu siparişi iptal etmek istediğinize emin misiniz?');">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">❌ Siparişi İptal Et</button>
+                            </form>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}
+else
+{
+    <div class="alert alert-light text-center py-4">
+        <p class="mb-0 text-muted">Bu kategoride henüz bir siparişiniz bulunmamaktadır.</p>
+    </div>
+}

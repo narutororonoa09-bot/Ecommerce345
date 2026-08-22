@@ -1,0 +1,120 @@
+﻿@model Core.Concretes.Entities.Product
+
+@{
+    ViewData["Title"] = Model.Name + " - Tüm Teknik Özellikleri";
+    var mainImage = Model.Images?.FirstOrDefault()?.ImageUrl ?? "https://via.placeholder.com/300";
+    var catName = Model.Category?.Name ?? "Genel";
+
+    // Satıcının girdiği özellikleri çekiyoruz
+    string GetCustomFeature(string featureName, string defaultValue)
+    {
+        var custom = Model.Features?.FirstOrDefault(f => f.Name == featureName)?.Value;
+        return !string.IsNullOrWhiteSpace(custom) ? custom : defaultValue;
+    }
+
+    var ramVal = GetCustomFeature("RAM", catName == "Bilgisayar" ? "16 GB DDR5" : "8 GB LPDDR5");
+    var storageVal = GetCustomFeature("Depolama", "256 GB NVMe SSD / Dahili Hafıza");
+    var cpuVal = GetCustomFeature("İşlemci", catName == "Bilgisayar" ? "Intel Core i7 / Apple M3" : "3nm Yüksek Hızlı İşlemci");
+    var screenVal = GetCustomFeature("Ekran", catName == "Tablet" ? "11.0 inç Ultra Retina" : catName == "Bilgisayar" ? "15.6 inç FHD IPS 144Hz" : "6.7 inç Super Retina OLED 120Hz");
+    var batteryVal = GetCustomFeature("Batarya", "5000 mAh Hızlı Şarjlı Batarya");
+    var batteryLifeVal = GetCustomFeature("Pil Ömrü", "24 Saat Kesintisiz Kullanım");
+    var dimensionsVal = GetCustomFeature("Boyutlar", "159.9 x 76.7 x 8.25 mm (210g)");
+    var warrantyVal = GetCustomFeature("Garanti", "24 Ay Resmi Distribütör Garantili");
+}
+
+<div class="container my-5">
+
+    <!-- BANNER -->
+    <div class="card shadow-sm border-0 bg-dark text-white p-4 mb-4 rounded-4">
+        <div class="row align-items-center">
+            <div class="col-md-2 text-center mb-3 mb-md-0">
+                <img src="@mainImage" class="img-fluid rounded bg-white p-2" style="max-height: 110px; object-fit: contain;" />
+            </div>
+            <div class="col-md-7">
+                <span class="badge bg-warning text-dark mb-2">@catName Özellik Şeması</span>
+                <h3 class="fw-bold mb-1">@Model.Name</h3>
+                <p class="text-muted small mb-0">Marka: <strong>@(Model.Brand?.Name ?? "Belirtilmedi")</strong> | SKU: <strong>@Model.SKU</strong></p>
+            </div>
+            <div class="col-md-3 text-md-end">
+                <h3 class="text-success fw-bold mb-2">@Model.Price.ToString("C2")</h3>
+                <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@Model.Id" class="btn btn-success fw-bold">🛒 Sepete Ekle</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-4">
+        <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">← Ürün Sayfasına Dön</a>
+    </div>
+
+    <h4 class="fw-bold mb-3 text-primary">📊 Detaylı Teknik Özellik Şeması</h4>
+
+    <div class="row">
+        <div class="col-md-12">
+
+            <!-- 1. GENEL & TASARIM -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-primary text-white fw-bold py-3">
+                    📱 1. Genel Bilgiler, Boyutlar & Kimlik
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-striped table-hover mb-0">
+                        <tbody>
+                            <tr><th style="width: 35%;">Model Adı</th><td>@Model.Name</td></tr>
+                            <tr><th>Kategori</th><td>@catName</td></tr>
+                            <tr><th>Marka / Üretici</th><td>@(Model.Brand?.Name ?? "Orijinal")</td></tr>
+                            <tr><th>Ürün Kodu (SKU)</th><td><code>@Model.SKU</code></td></tr>
+                            <tr><th>Boyutlar & Ağırlık</th><td class="fw-bold text-dark">@dimensionsVal</td></tr>
+                            <tr><th>Garanti Süresi</th><td class="fw-bold text-success">@warrantyVal</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. DONANIM, RAM & İŞLEMCİ -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-success text-white fw-bold py-3">
+                    ⚡ 2. Donanım, İşlemci, RAM & Hafıza
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-striped table-hover mb-0">
+                        <tbody>
+                            <tr><th style="width: 35%;">Sistem Belleği (RAM)</th><td class="fw-bold">@ramVal</td></tr>
+                            <tr><th>Dahili Depolama / Kapasite</th><td class="fw-bold">@storageVal</td></tr>
+                            <tr><th>İşlemci (CPU)</th><td class="fw-bold">@cpuVal</td></tr>
+                            <tr><th>Ekran Bilgisi</th><td class="fw-bold">@screenVal</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. BATARYA & PİL ÖMRÜ -->
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-warning text-dark fw-bold py-3">
+                    🔋 3. Batarya Kapasitesi & Pil Ömrü
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-striped table-hover mb-0">
+                        <tbody>
+                            <tr><th style="width: 35%;">Batarya Kapasitesi</th><td class="fw-bold text-primary">@batteryVal</td></tr>
+                            <tr><th>Pil Ömrü / Kullanım Süresi</th><td class="fw-bold text-primary">@batteryLifeVal</td></tr>
+                            <tr><th>Hızlı Şarj Desteği</th><td>Var (Hızlı Şarj Teknolojisi Desteklenir)</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ALT BANNER -->
+            <div class="d-flex justify-content-between align-items-center bg-light p-4 rounded-3 border mb-5">
+                <div>
+                    <h5 class="fw-bold mb-1">Aradığınız tüm özellikler bu üründe mi?</h5>
+                    <p class="text-muted mb-0">Hızlı kargo ve resmi garanti güvencesiyle hemen sipariş verin.</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-lg">← Ürün Detayına Dön</a>
+                    <a asp-controller="Cart" asp-action="AddToCart" asp-route-id="@Model.Id" class="btn btn-success btn-lg fw-bold">🛒 Sepete Ekle</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

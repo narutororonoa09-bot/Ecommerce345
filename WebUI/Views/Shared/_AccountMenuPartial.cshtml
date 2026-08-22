@@ -1,0 +1,30 @@
+﻿
+@using Core.Concretes.Entities
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<AppUser> SignInManager
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+        {
+        <li class="nav-item">
+            <a asp-action="Index" asp-controller="Account" class="nav-link text-dark">Merhaba,@User.Identity!.Name</a>
+        </li>
+        <li class="nav-item">
+            <form asp-controller="Account" asp-action="LogOut" method="post">
+                <button type="submit" class="btn btn-link border-0">Çıkış Yap</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">Merhaba Giriş Yap</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="RegisterCustomer">Üye Ol</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="RegisterStore">Mağaza Aç</a>
+        </li>
+        }
+</ul>

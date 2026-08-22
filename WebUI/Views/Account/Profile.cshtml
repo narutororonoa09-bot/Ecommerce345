@@ -1,0 +1,168 @@
+﻿@model WebUI.Models.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Profilim & Siparişlerim";
+    var orders = ViewBag.Orders as List<Core.Concretes.Entities.Order> ?? new List<Core.Concretes.Entities.Order>();
+
+    var activeOrders = orders.Where(o => o.OrderStatus == "Hazırlanıyor" || o.OrderStatus == "Kargoda").ToList();
+    var deliveredOrders = orders.Where(o => o.OrderStatus == "Teslim Edildi").ToList();
+    var canceledOrders = orders.Where(o => o.OrderStatus == "İptal Edildi").ToList();
+}
+
+<div class="container my-5">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            ✅ @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    <div class="row">
+        <!-- SOL MENÜ TABS -->
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center p-4 border-bottom bg-dark text-white rounded-top">
+                    <div class="display-4 mb-2">👤</div>
+                    <h5 class="fw-bold mb-0 text-warning">@Model.UserName</h5>
+                    <small class="text-muted">@Model.Email</small>
+                    @if (Model.IsSeller)
+                    {
+                        <span class="badge bg-danger mt-2 d-block">🏢 Yetkili Satıcı / Mağaza</span>
+                    }
+                </div>
+                <div class="nav flex-column nav-pills p-2" id="v-pills-tab" role="tablist">
+                    <button class="nav-link active text-start py-3 fw-bold" id="pills-orders-tab" data-bs-toggle="pill" data-bs-target="#pills-orders" type="button">
+                        📦 Siparişlerim (@orders.Count)
+                    </button>
+                    <button class="nav-link text-start py-3 fw-bold" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button">
+                        ⚙️ Profil & Bilgi Ayarları
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SAĞ TARAF İÇERİK -->
+        <div class="col-md-9">
+            <div class="tab-content" id="v-pills-tabContent">
+
+                <!-- TAB 1: SİPARİŞLERİM -->
+                <div class="tab-pane fade show active" id="pills-orders" role="tabpanel">
+                    <div class="card shadow-sm border-0 p-4">
+                        <h4 class="fw-bold mb-4">📦 Sipariş Geçmişim</h4>
+
+                        <ul class="nav nav-tabs mb-4" id="orderTab" role="tablist">
+                            <li class="nav-item">
+                                <button class="nav-link active fw-bold" data-bs-toggle="tab" data-bs-target="#tab-active">
+                                    🚚 Yoldaki / Hazırlanan (@activeOrders.Count)
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link fw-bold text-success" data-bs-toggle="tab" data-bs-target="#tab-delivered">
+                                    ✅ Teslim Edilmiş (@deliveredOrders.Count)
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link fw-bold text-danger" data-bs-toggle="tab" data-bs-target="#tab-canceled">
+                                    ❌ İptal Edilenler (@canceledOrders.Count)
+                                </button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content" id="orderTabContent">
+                            <div class="tab-pane fade show active" id="tab-active">
+                                @Html.Partial("_OrderListPartial", activeOrders)
+                            </div>
+                            <div class="tab-pane fade" id="tab-delivered">
+                                @Html.Partial("_OrderListPartial", deliveredOrders)
+                            </div>
+                            <div class="tab-pane fade" id="tab-canceled">
+                                @Html.Partial("_OrderListPartial", canceledOrders)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: PROFİL VE MAĞAZA BİLGİLERİ GÜNCELLEME -->
+                <div class="tab-pane fade" id="pills-profile" role="tabpanel">
+                    <div class="card shadow-sm border-0 p-4">
+                        <h4 class="fw-bold mb-4">⚙️ Profil & Bilgi Güncelleme</h4>
+                        <form asp-action="Profile" method="post">
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                            <!-- 1. KULLANICI BİLGİLERİ -->
+                            <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">👤 Kişisel Hesap Bilgileri</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="UserName" class="form-label fw-bold"></label>
+                                    <input asp-for="UserName" class="form-control" readonly />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="Email" class="form-label fw-bold"></label>
+                                    <input asp-for="Email" class="form-control" />
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="PhoneNumber" class="form-label fw-bold"></label>
+                                <input asp-for="PhoneNumber" class="form-control" />
+                            </div>
+
+                            <!-- 🎯 2. SADECE SATICILARA GÖRÜNEN MAĞAZA DÜZENLEME FORMU -->
+                            @if (Model.IsSeller)
+                            {
+                                <hr class="my-4" />
+                                <h5 class="fw-bold text-danger mb-3 border-bottom pb-2">🏬 Mağaza & Kurumsal Bilgilerim</h5>
+
+                                <div class="row bg-light p-3 rounded mb-3 border">
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="StoreName" class="form-label fw-bold"></label>
+                                        <input asp-for="StoreName" class="form-control" placeholder="Mağaza unvanınız" />
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="ContactPhone" class="form-label fw-bold"></label>
+                                        <input asp-for="ContactPhone" class="form-control" placeholder="05XX XXX XX XX" />
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="TaxNumber" class="form-label fw-bold"></label>
+                                        <input asp-for="TaxNumber" class="form-control" placeholder="Vergi No / TC" />
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="TaxOffice" class="form-label fw-bold"></label>
+                                        <input asp-for="TaxOffice" class="form-control" placeholder="Vergi Dairesi" />
+                                    </div>
+                                    <div class="col-12 mb-2">
+                                        <label asp-for="ContactEmail" class="form-label fw-bold"></label>
+                                        <input asp-for="ContactEmail" class="form-control" placeholder="magaza@email.com" />
+                                    </div>
+                                </div>
+                            }
+
+                            <!-- 3. ŞİFRE DEĞİŞTİRME -->
+                            <hr class="my-4" />
+                            <h5 class="fw-bold text-dark mb-3">🔒 Şifre Değiştir (İsteğe Bağlı)</h5>
+
+                            <div class="mb-3">
+                                <label asp-for="CurrentPassword" class="form-label fw-bold"></label>
+                                <input asp-for="CurrentPassword" class="form-control" placeholder="Mevcut şifreniz" />
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="NewPassword" class="form-label fw-bold"></label>
+                                    <input asp-for="NewPassword" class="form-control" placeholder="Yeni şifre" />
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="ConfirmNewPassword" class="form-label fw-bold"></label>
+                                    <input asp-for="ConfirmNewPassword" class="form-control" placeholder="Yeni şifre tekrarı" />
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg mt-3 fw-bold">💾 Tüm Bilgilerimi Güncelle</button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

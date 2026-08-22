@@ -1,0 +1,124 @@
+﻿@model WebUI.Models.CheckoutViewModel
+
+@{
+    ViewData["Title"] = "Siparişi Tamamla - Ödeme";
+    var cart = ViewBag.Cart as WebUI.Models.Cart;
+}
+
+<div class="container my-5">
+    <h2 class="fw-bold mb-4">💳 Sipariş & Ödeme Adımı</h2>
+
+    <div class="row">
+        <!-- SOL TARAF: Adres ve Kart Formu -->
+        <div class="col-md-7 mb-4">
+            <form asp-action="PlaceOrder" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger mb-3"></div>
+
+                <!-- 1. Teslimat Adresi -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-primary text-white fw-bold py-3">
+                        📍 1. Teslimat Adresi Bilgileri
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FullName" class="form-label fw-bold"></label>
+                                <input asp-for="FullName" class="form-control" placeholder="Örn: Ahmet Yılmaz" />
+                                <span asp-validation-for="FullName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PhoneNumber" class="form-label fw-bold"></label>
+                                <input asp-for="PhoneNumber" class="form-control" placeholder="05XX XXX XX XX" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="City" class="form-label fw-bold"></label>
+                            <input asp-for="City" class="form-control" placeholder="Örn: İstanbul" />
+                            <span asp-validation-for="City" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Address" class="form-label fw-bold"></label>
+                            <textarea asp-for="Address" class="form-control" rows="3" placeholder="Mahalle, Cadde, Sokak, Bina No, Daire No..."></textarea>
+                            <span asp-validation-for="Address" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Kart / Ödeme Bilgileri -->
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-success text-white fw-bold py-3">
+                        🔒 2. Kart Bilgileri (256-Bit SSL Korumalı)
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="mb-3">
+                            <label asp-for="CardName" class="form-label fw-bold"></label>
+                            <input asp-for="CardName" class="form-control" placeholder="Kart Üzerindeki Ad Soyad" />
+                            <span asp-validation-for="CardName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CardNumber" class="form-label fw-bold"></label>
+                            <input asp-for="CardNumber" class="form-control" placeholder="0000 0000 0000 0000" maxlength="19" />
+                            <span asp-validation-for="CardNumber" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ExpirationDate" class="form-label fw-bold"></label>
+                                <input asp-for="ExpirationDate" class="form-control" placeholder="AY/YIL (Örn: 12/28)" />
+                                <span asp-validation-for="ExpirationDate" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Cvc" class="form-label fw-bold"></label>
+                                <input asp-for="Cvc" class="form-control" placeholder="Örn: 123" maxlength="3" />
+                                <span asp-validation-for="Cvc" class="text-danger small"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success btn-lg w-100 py-3 fw-bold fs-5">
+                    ✅ Ödemeyi Yap ve Siparişi Tamamla (@cart?.ComputeTotalValue().ToString("C2"))
+                </button>
+            </form>
+        </div>
+
+        <!-- SAĞ TARAF: Sepet Özeti -->
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 sticky-top" style="top: 20px;">
+                <div class="card-header bg-dark text-white fw-bold py-3">
+                    🛒 Sipariş Özeti (@cart?.Items.Sum(i => i.Quantity) Ürün)
+                </div>
+                <div class="card-body p-0">
+                    <ul class="list-group list-group-flush">
+                        @if (cart != null)
+                        {
+                            @foreach (var item in cart.Items)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center py-3">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="@item.ImageUrl" class="rounded" style="width: 50px; height: 50px; object-fit: cover;" />
+                                        <div>
+                                            <h6 class="mb-0 fw-bold">@item.ProductName</h6>
+                                            <small class="text-muted">Adet: @item.Quantity x @item.Price.ToString("C2")</small>
+                                        </div>
+                                    </div>
+                                    <span class="fw-bold text-success">@item.Total.ToString("C2")</span>
+                                </li>
+                            }
+                        }
+                    </ul>
+                </div>
+                <div class="card-footer bg-light p-3">
+                    <div class="d-flex justify-content-between align-items-center fs-5 fw-bold">
+                        <span>Toplam Tutar:</span>
+                        <span class="text-success fs-4">@cart?.ComputeTotalValue().ToString("C2")</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

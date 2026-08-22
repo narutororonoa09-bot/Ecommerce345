@@ -1,0 +1,139 @@
+/* ============================================================
+   VIP LUXURY THEME: ZÜMRÜT YEŞİLİ, ALTIN, PEMBE, SİYAH & BEYAZ
+   ============================================================ */
+
+:root {
+    --vip-black: #0F172A;
+    --vip-dark-card: #1E293B;
+    --vip-white: #FFFFFF;
+    --vip-light-bg: #F8FAFC;
+    /* ÖZEL RENK PALETİ */
+    --emerald-green: #059669;
+    --emerald-glow: #10B981;
+    --gold-accent: #D4AF37;
+    --gold-glow: #F59E0B;
+    --pink-accent: #EC4899;
+    --pink-glow: #F43F5E;
+}
+
+body {
+    background-color: var(--vip-light-bg);
+    color: var(--vip-black);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- NAVBAR (LÜKS SİYAH & ALTIN & ZÜMRÜT DETAYLI) --- */
+.navbar-custom {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%) !important;
+    border-bottom: 3px solid var(--gold-accent) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.navbar-brand-custom {
+    color: var(--gold-accent) !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* --- BUTONLAR & BİLEŞENLER --- */
+
+/* Zümrüt Yeşili Satın Alma Butonu */
+.btn-primary, .btn-success {
+    background: linear-gradient(135deg, var(--emerald-green) 0%, var(--emerald-glow) 100%) !important;
+    border: none !important;
+    color: var(--vip-white) !important;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+    transition: all 0.3s ease;
+}
+
+    .btn-primary:hover, .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+    }
+
+/* Pembe Favori & Fırsat Butonları */
+.btn-pink, .btn-outline-danger {
+    background: linear-gradient(135deg, var(--pink-accent) 0%, var(--pink-glow) 100%) !important;
+    border: none !important;
+    color: var(--vip-white) !important;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.3);
+}
+
+    .btn-outline-danger:hover {
+        box-shadow: 0 6px 20px rgba(244, 63, 94, 0.5);
+    }
+
+/* Altın Sarısı Butonlar */
+.btn-warning, .btn-gold {
+    background: linear-gradient(135deg, var(--gold-accent) 0%, var(--gold-glow) 100%) !important;
+    border: none !important;
+    color: var(--vip-black) !important;
+    font-weight: 800;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+/* Siyah / Koyu Butonlar */
+.btn-dark {
+    background-color: var(--vip-black) !important;
+    border: 1px solid var(--gold-accent) !important;
+    color: var(--gold-accent) !important;
+}
+
+/* --- KARTLAR & ÜRÜN VİTRİNİ --- */
+.card {
+    border-radius: 16px !important;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(212, 175, 55, 0.2) !important;
+}
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 25px rgba(15, 23, 42, 0.15) !important;
+        border-color: var(--gold-accent) !important;
+    }
+
+/* --- ETİKETLER & ROZETLER (BADGES) --- */
+.badge-emerald {
+    background-color: var(--emerald-green) !important;
+    color: var(--vip-white);
+}
+
+.badge-gold {
+    background-color: var(--gold-accent) !important;
+    color: var(--vip-black);
+    font-weight: bold;
+}
+
+.badge-pink {
+    background-color: var(--pink-accent) !important;
+    color: var(--vip-white);
+}
+
+/* --- FİYAT METİNLERİ (ZÜMRÜT YEŞİLİ & PARLAK) --- */
+.text-success, .price-text {
+    color: var(--emerald-green) !important;
+    font-weight: 800;
+}
+
+/* --- BAŞLIKLAR & ACCENTS --- */
+.text-gold {
+    color: var(--gold-accent) !important;
+}
+
+.text-pink {
+    color: var(--pink-accent) !important;
+}
+
+.text-emerald {
+    color: var(--emerald-green) !important;
+}
+
+/* --- FOOTER (LÜKS SİYAH) --- */
+.footer-custom {
+    background-color: var(--vip-black) !important;
+    border-top: 3px solid var(--gold-accent) !important;
+    color: #94A3B8;
+}
