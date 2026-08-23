@@ -68,6 +68,18 @@
                                             👤 Profilim & Siparişlerim
                                         </a>
                                     </li>
+
+                                    <!-- ⭐ GÜNCELLENEN KULLANICI YÖNETİMİ BUTONU ⭐ -->
+                                    @if (User.IsInRole("Admin"))
+                                    {
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <a class="dropdown-item fw-bold py-2 text-primary" asp-controller="AdminUser" asp-action="Index">
+                                                👥 Kullanıcı Yönetimi
+                                            </a>
+                                        </li>
+                                    }
+
                                     <li><hr class="dropdown-divider"></li>
                                     <li>
                                         <a class="dropdown-item text-danger py-2 fw-bold" asp-controller="Account" asp-action="Logout">

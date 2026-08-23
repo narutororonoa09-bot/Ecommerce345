@@ -1,0 +1,89 @@
+﻿@model IEnumerable<Core.Concretes.Entities.AppUser>
+
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: var(--gold-accent, #ffc107);">
+            👥 Kayıtlı Kullanıcı Listesi
+        </h2>
+        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fs-6">
+            Toplam: @(Model?.Count() ?? 0) Kullanıcı
+        </span>
+    </div>
+
+    <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+        <div class="card-header bg-dark text-white p-3 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 text-warning">Veritabanındaki Hesaplar</h5>
+            <input type="text" id="userSearchInput" class="form-control form-control-sm w-25 rounded-pill" placeholder="Kullanıcı ara...">
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col" class="ps-4">#</th>
+                            <th scope="col">Kullanıcı Adı</th>
+                            <th scope="col">E-Posta Adresi</th>
+                            <th scope="col">Telefon</th>
+                            <th scope="col" class="text-center">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        @if (Model != null && Model.Any())
+                        {
+                            int count = 1;
+                            foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td class="ps-4 fw-bold">@count</td>
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="fs-4">👤</span>
+                                            <div>
+                                                <div class="fw-bold">@user.UserName</div>
+                                                <small class="text-muted">ID: @user.Id.Substring(0, Math.Min(user.Id.Length, 8))...</small>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>@user.Email</td>
+                                    <td>@(string.IsNullOrEmpty(user.PhoneNumber) ? "Belirtilmemiş" : user.PhoneNumber)</td>
+                                    <td class="text-center">
+                                        <a asp-controller="AdminUser" asp-action="Detail" asp-route-id="@user.Id" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+                                            🔍 Detay ve Siparişler
+                                        </a>
+                                    </td>
+                                </tr>
+                                count++;
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">
+                                    Henüz veritabanında kayıtlı kullanıcı bulunmamaktadır.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('userSearchInput').addEventListener('keyup', function () {
+            let searchValue = this.value.toLowerCase();
+            let rows = document.querySelectorAll('#userTableBody tr');
+            rows.forEach(row => {
+                let text = row.innerText.toLowerCase();
+                row.style.display = text.includes(searchValue) ? '' : 'none';
+            });
+        });
+    </script>
+}

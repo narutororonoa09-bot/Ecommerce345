@@ -1,0 +1,124 @@
+﻿@model Core.Concretes.Entities.AppUser
+
+@{
+    ViewData["Title"] = "Kullanıcı Detayı";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var orders = ViewBag.Orders as IEnumerable<dynamic>;
+    var store = ViewBag.Store as dynamic;
+}
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <a asp-controller="AdminUser" asp-action="Index" class="btn btn-outline-secondary rounded-pill btn-sm mb-2">
+                ⬅️ Kullanıcı Listesine Dön
+            </a>
+            <h2 class="fw-bold" style="color: var(--gold-accent, #ffc107);">
+                👤 @Model.UserName - Hesap & Sipariş Detayları
+            </h2>
+        </div>
+        <span class="badge bg-success px-3 py-2 rounded-pill fs-6">Kayıtlı Müşteri</span>
+    </div>
+
+    <div class="row g-4">
+        <!-- KULLANICI & MAĞAZA BİLGİ KARTI -->
+        <div class="col-lg-4">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden mb-4">
+                <div class="card-header bg-dark text-warning p-3 text-center">
+                    <div class="fs-1">👤</div>
+                    <h5 class="mb-0 fw-bold">Profil Bilgileri</h5>
+                </div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span class="text-muted">Kullanıcı Adı:</span>
+                            <span class="fw-bold">@Model.UserName</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span class="text-muted">E-Posta:</span>
+                            <span class="fw-bold text-primary">@Model.Email</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span class="text-muted">Telefon:</span>
+                            <span class="fw-bold">@(string.IsNullOrEmpty(Model.PhoneNumber) ? "Belirtilmemiş" : Model.PhoneNumber)</span>
+                        </li>
+                    </ul>
+
+                    <!-- Eğer Kullanıcı Satıcı İse Mağaza Bilgileri -->
+                    @if (store != null)
+                    {
+                        <hr />
+                        <h6 class="fw-bold text-warning mb-3">🏢 Mağaza / Satıcı Bilgileri</h6>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted">Mağaza Adı:</span>
+                                <span class="fw-bold text-success">@store.StoreName</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted">Vergi Dairesi:</span>
+                                <span>@store.TaxOffice</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <span class="text-muted">Vergi No:</span>
+                                <span>@store.TaxNumber</span>
+                            </li>
+                        </ul>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- VERİTABANINDAKİ SİPARİŞLER TABLOSU -->
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-dark text-warning p-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">📦 Kullanıcının Geçmiş Siparişleri</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" class="ps-3">Sipariş ID</th>
+                                    <th scope="col">Tarih</th>
+                                    <th scope="col">Sipariş Durumu</th>
+                                    <th scope="col" class="text-center">İşlem</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (orders != null && orders.Any())
+                                {
+                                    foreach (var order in orders)
+                                    {
+                                        <tr>
+                                            <td class="ps-3 fw-bold text-primary">#ORD-@order.Id</td>
+                                            <td>@order.OrderDate.ToString("dd MMMM yyyy HH:mm")</td>
+                                            <td>
+                                                <span class="badge bg-info text-dark rounded-pill px-3">
+                                                    @order.OrderStatus
+                                                </span>
+                                            </td>
+                                            <td class="text-center">
+                                                <a asp-controller="AdminOrder" asp-action="Detail" asp-route-id="@order.Id" class="btn btn-sm btn-outline-dark rounded-pill">
+                                                    🔍 Siparişi İncele
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center py-4 text-muted">
+                                            Bu kullanıcının henüz verilmiş bir siparişi bulunmamaktadır.
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

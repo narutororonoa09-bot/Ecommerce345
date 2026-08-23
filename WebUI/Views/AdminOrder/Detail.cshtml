@@ -1,0 +1,174 @@
+﻿@model Core.Concretes.Entities.Order
+
+@{
+    ViewData["Title"] = "Sipariş Detayı #" + Model.Id;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Fiyat Hesaplamaları
+    decimal grandTotal = Model.OrderItems?.Sum(item => item.Price * item.Quantity) ?? 0;
+}
+
+<div class="container my-5">
+    <!-- ÜST YÖNLENDİRME VE YAZDIR BUTONU -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <a href="javascript:history.back()" class="btn btn-outline-secondary rounded-pill btn-sm mb-2">
+                ⬅️ Geri Dön
+            </a>
+            <h2 class="fw-bold" style="color: var(--gold-accent, #ffc107);">
+                📦 Sipariş Detayı: <span class="text-white">#ORD-@Model.Id</span>
+            </h2>
+        </div>
+        <button onclick="window.print()" class="btn btn-warning rounded-pill fw-bold px-4">
+            🖨️ Fatura / Siparişi Yazdır
+        </button>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-3 mb-4" role="alert">
+            ✨ @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- SİPARİŞ DURUMU GÜNCELLEME KARTI -->
+    <div class="card shadow-lg border-0 rounded-4 mb-4 bg-dark text-white">
+        <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <small class="text-warning fw-bold">Mevcut Sipariş Durumu:</small>
+                <h4 class="mb-0 fw-bold">
+                    <span class="badge bg-info text-dark rounded-pill px-3 mt-1">@Model.OrderStatus</span>
+                </h4>
+            </div>
+
+            <!-- DURUM DEĞİŞTİRME FORMU -->
+            <form asp-controller="AdminOrder" asp-action="UpdateStatus" method="post" class="d-flex align-items-center gap-2">
+                <input type="hidden" name="orderId" value="@Model.Id" />
+                <select name="orderStatus" class="form-select rounded-pill fw-bold bg-light text-dark">
+                    <option value="Hazırlanıyor" selected="@(Model.OrderStatus == "Hazırlanıyor")">⏳ Hazırlanıyor</option>
+                    <option value="Kargoya Verildi" selected="@(Model.OrderStatus == "Kargoya Verildi")">🚚 Kargoya Verildi</option>
+                    <option value="Teslim Edildi" selected="@(Model.OrderStatus == "Teslim Edildi")">✅ Teslim Edildi</option>
+                    <option value="İptal Edildi" selected="@(Model.OrderStatus == "İptal Edildi")">❌ İptal Edildi</option>
+                </select>
+                <button type="submit" class="btn btn-success rounded-pill fw-bold px-4">
+                    Durumu Güncelle
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- SOL KOLON: SİPARİŞ EDİLEN ÜRÜNLER TABLOSU -->
+        <div class="col-lg-8">
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden mb-4">
+                <div class="card-header bg-dark text-warning p-3">
+                    <h5 class="mb-0 fw-bold">🛍️ Satın Alınan Ürünler</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th scope="col" class="ps-4">Ürün</th>
+                                    <th scope="col">Birim Fiyat</th>
+                                    <th scope="col" class="text-center">Adet</th>
+                                    <th scope="col" class="text-end pe-4">Toplam</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.OrderItems != null && Model.OrderItems.Any())
+                                {
+                                    foreach (var item in Model.OrderItems)
+                                    {
+                                        <tr>
+                                            <td class="ps-4">
+                                                <div class="d-flex align-items-center gap-3">
+                                                    <span class="fs-2">📦</span>
+                                                    <div>
+                                                        <div class="fw-bold">@(item.Product?.Name ?? "Ürün Silinmiş")</div>
+                                                        <small class="text-muted">Ürün ID: #PRD-@item.ProductId</small>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="fw-bold">₺@item.Price.ToString("N2")</td>
+                                            <td class="text-center fw-bold">
+                                                <span class="badge bg-secondary rounded-pill px-3">@item.Quantity Adet</span>
+                                            </td>
+                                            <td class="text-end pe-4 fw-bold text-success">
+                                                ₺@((item.Price * item.Quantity).ToString("N2"))
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center py-4 text-muted">Siparişe ait ürün detayı bulunamadı.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- FİYAT ÖZETİ FOOTER -->
+                <div class="card-footer bg-light p-4 text-end">
+                    <div class="d-flex justify-content-end gap-5">
+                        <div>
+                            <div class="text-muted mb-1">Ara Toplam:</div>
+                            <div class="text-muted mb-1">Kargo Ücreti:</div>
+                            <h5 class="fw-bold text-dark mt-2">Genel Toplam:</h5>
+                        </div>
+                        <div>
+                            <div class="fw-bold mb-1">₺@grandTotal.ToString("N2")</div>
+                            <div class="fw-bold text-success mb-1">Ücretsiz Kargo</div>
+                            <h5 class="fw-bold text-success mt-2">₺@grandTotal.ToString("N2")</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SAĞ KOLON: MÜŞTERİ VE TESLİMAT BİLGİLERİ -->
+        <div class="col-lg-4">
+            <!-- MÜŞTERİ BİLGİSİ -->
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden mb-4">
+                <div class="card-header bg-dark text-warning p-3">
+                    <h5 class="mb-0 fw-bold">👤 Müşteri Bilgileri</h5>
+                </div>
+                <div class="card-body p-4">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span class="text-muted">Müşteri Adı:</span>
+                            <span class="fw-bold">@(Model.AppUser?.UserName ?? "Misafir Müşteri")</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span class="text-muted">E-Posta:</span>
+                            <span class="fw-bold text-primary">@(Model.AppUser?.Email ?? "Belirtilmedi")</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span class="text-muted">Telefon:</span>
+                            <span class="fw-bold">@(Model.AppUser?.PhoneNumber ?? "Belirtilmedi")</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            <span class="text-muted">Sipariş Tarihi:</span>
+                            <span class="fw-bold">@Model.OrderDate.ToString("dd MMMM yyyy HH:mm")</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TESLİMAT ADRESİ -->
+            <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+                <div class="card-header bg-dark text-warning p-3">
+                    <h5 class="mb-0 fw-bold">📍 Teslimat Adresi</h5>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-dark mb-0 fw-bold">
+                        @(string.IsNullOrEmpty(Model.Address) ? "Adres Bilgisi Girilmemiş" : Model.Address)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
